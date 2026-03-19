@@ -1,0 +1,447 @@
+  <style>
+    .contact-info {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      margin-left: auto;
+    }
+
+    /* Knowledge Hub Modal Styles */
+    .knowledge-hub-info {
+      padding: 20px;
+      background: linear-gradient(135deg, #f8f9ff 0%, #e6f3ff 100%);
+      border-radius: 10px;
+      height: 100%;
+    }
+
+    .knowledge-features .feature-item {
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+    }
+
+    .knowledge-hub-form {
+      padding: 20px;
+    }
+
+    .modal-content {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-header {
+      border-radius: 15px 15px 0 0;
+      border-bottom: none;
+      padding: 20px 30px;
+    }
+
+    .modal-body {
+      padding: 30px;
+    }
+
+    .modal-footer {
+      border-top: 1px solid #eee;
+      border-radius: 0 0 15px 15px;
+      padding: 20px 30px;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #08B2D9;
+      box-shadow: 0 0 0 0.2rem rgba(8, 178, 217, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(8, 178, 217, 0.3);
+    }
+
+    /* Responsive adjustments for Knowledge Hub Modal */
+    @media (max-width: 768px) {
+      .modal-dialog {
+        margin: 10px;
+        max-width: calc(100% - 20px);
+      }
+      
+      .knowledge-hub-info {
+        margin-bottom: 20px;
+      }
+      
+      .modal-body {
+        padding: 20px;
+      }
+      
+      .modal-header {
+        padding: 15px 20px;
+      }
+      
+      .modal-footer {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .modal-footer .d-flex {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .modal-title {
+        font-size: 1.1rem;
+      }
+      
+      .knowledge-features .feature-item {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+  .row.hide-1024 {
+    display: none !important;
+  }
+}
+  </style>
+  
+  
+  
+  <!-- Mobile Header -->
+  <div class="mobile-header">
+    <div class="mobile-logo">
+      <img src="/api/transform/<%= JSON.parse(store_setting.logo1)[0] %>" alt="CREO Logo" />
+    </div>
+    <div class="hamburger-menu" id="hamburgerMenu">
+      <div class="animated-icon1">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Backdrop -->
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <div class="mobile-menu-content">
+     <ul class="mobile-nav-menu">
+  <li class="mobile-nav-item">
+    <a href="/" class="mobile-nav-link <%= currentRoute === '/' ? 'active' : '' %>">Home</a>
+  </li>
+  <li class="mobile-nav-item">
+    <a href="/about" class="mobile-nav-link <%= currentRoute === '/about' ? 'active' : '' %>">About Us</a>
+  </li>
+  <li class="mobile-nav-item">
+    <a href="/whyfrp" class="mobile-nav-link <%= currentRoute === '/whyfrp' ? 'active' : '' %>">Why FRP</a>
+  </li>
+  <li class="mobile-nav-item">
+    <a href="/service" class="mobile-nav-link <%= currentRoute.startsWith('/service') ? 'active' : '' %>">Services</a>
+  </li>
+  <li class="mobile-nav-item">
+    <a href="/application" class="mobile-nav-link <%= currentRoute.startsWith('/application') ? 'active' : '' %>">Applications</a>
+  </li>
+  <li class="mobile-nav-item">
+    <a href="/sustainability" class="mobile-nav-link <%= currentRoute === '/sustainability' ? 'active' : '' %>">Sustainability</a>
+  </li>
+  <li class="mobile-nav-item">
+    <a href="/partner" class="mobile-nav-link <%= currentRoute === '/partner' ? 'active' : '' %>">Partner With Us</a>
+  </li>
+  <li class="mobile-nav-item">
+    <a href="/team" class="mobile-nav-link <%= currentRoute === '/team' ? 'active' : '' %>">Join Our Team</a>
+  </li>
+  <li class="mobile-nav-item">
+    <a href="/contact" class="mobile-nav-link <%= currentRoute === '/contact' ? 'active' : '' %>">Contact Us</a>
+  </li>
+</ul>
+
+
+      <div class="mobile-social-icons">
+        <a href="https://www.instagram.com" class="mobile-social-link" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.facebook.com" class="mobile-social-link" aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.linkedin.com/company/creo-composites" class="mobile-social-link" aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Knowledge Hub Modal -->
+  <div class="modal fade" id="knowledgeHubModal" tabindex="-1" aria-labelledby="knowledgeHubModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header" style="background: linear-gradient(135deg, #08B2D9 0%, #0ea5e9 100%); color: white;">
+          <h5 class="modal-title" id="knowledgeHubModalLabel">
+            <i class="fas fa-graduation-cap me-2"></i>
+            Welcome to CREO Knowledge Hub
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-12">
+            <h1 style="font-size: 24px; font-weight: bold; ">Coming Soon..</h1>
+            </div>
+          
+          </div>
+        </div>
+       
+      </div>
+    </div>
+  </div>
+    <!-- Knowledge catalog Modal -->
+  <div class="modal fade" id="catalogModal" tabindex="-1" aria-labelledby="catalogModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header" style="background: linear-gradient(135deg, #08B2D9 0%, #0ea5e9 100%); color: white;">
+          <h5 class="modal-title" id="catalogModalLabel">
+            <i class="fas fa-graduation-cap me-2"></i>
+            Welcome to CREO Catalog
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-12">
+            <h1 style="font-size: 24px; font-weight: bold; ">Coming Soon..</h1>
+            </div>
+          
+          </div>
+        </div>
+       
+      </div>
+    </div>
+  </div>
+
+
+  <!-- preloader start -->
+  <div id="pre-load">
+    <div id="loader" class="loader">
+      <div class="loader-container has-theme-blue">
+        <div class="loader-icon">
+          <img src="/api/transform/<%= JSON.parse(store_setting.logo1)[0] %>" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- preloader end -->
+
+  <!-- preloader start -->
+
+  <div id="rs-mouse">
+    <div id="cursor-ball"></div>
+  </div>
+
+  <!-- preloader end -->
+
+  
+
+  <!-- Mobile Menu JavaScript -->
+  <script src="/js/mobile-menu.js" defer></script>
+
+  <!-- Header area start -->
+
+
+
+  </style>
+  <header>
+    <div class="row hide-1024">
+      <div class="col-lg-2" style="background-color: white; display: flex; align-items: center; ">
+
+  <div class="divLogo" >
+          <img src="/api/transform/<%= JSON.parse(store_setting.logo1)[0] %>" alt="">
+        </div>
+      </div>
+
+      <div class="col-lg-10" style="background-color:white;">
+        <div class="rs-header-area rs-header-one has-theme-blue">
+          <!-- Top Header -->
+
+          <div class="main-grid">
+
+
+
+            <!-- Right Column (col-10) -->
+            <!-- <div class="right-content " style="border: 1px solid black;"> -->
+            <div class="right-content ">
+
+
+              <!-- Top Header -->
+              <div class="row">
+                <!-- <div class="col-lg-2">
+
+            </div> -->
+                <div class="col-lg-12">
+                  <div class="top-header" style="background-color: black; ">
+
+                    <div class="container-fluid">
+                      <div class="row">
+
+                        <div class="top-header-content">
+
+                          <!-- Announcement Bar -->
+                          <div class="announcement-bar">
+                            <!-- <div class="announcement-text" > -->
+
+                            <marquee> WELCOME TO CREO - CREATING OPPORTUNITIES WITH COMPOSITES
+                              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>&nbsp;&nbsp;&nbsp;MAKE
+                                IN INDIA </marquee>
+                            </span>
+
+                            <!-- </div> -->
+                          </div>
+                          <div class="region-selector" style="margin: auto; position: relative; ">
+                            <div class="flag-icon"></div>
+                            <span>India</span>
+                          </div>
+                           <div style="margin-left: auto;">
+                           
+                          </div>
+                         <div class="btn-group">
+
+                          
+  <button
+    style="padding: 10px; border-radius: 4px; width:140px; color: #08B2D9;"
+    data-bs-toggle="modal"
+    data-bs-target="#knowledgeHubModal">
+    KnowlEDGE Hub
+  </button>
+<!-- Button trigger modal -->
+
+<button
+    style="background-color: #0ea5e9; color:#fff; padding: 10px; border-radius: 4px; width:112px; border: none;"
+    data-bs-toggle="modal"
+    data-bs-target="#catalogModal">
+  View Catalog
+  </button>
+  <!-- <button
+    style="background-color: #0ea5e9; color:#fff; padding: 10px; border-radius: 4px; width:112px; border: none;">
+    View Catalog
+  </button> -->
+</div>
+
+
+
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+
+              <!-- <div>
+
+          </div> -->
+
+
+              <!-- Middle Header: Search and Contact -->
+             
+              
+              <div class="middle-header nav-content " style="padding-bottom: 15px;">
+
+         
+
+                <div class="search-container">
+                  <div class="search-container">
+                    <input type="text" class="search-box" placeholder="Search here..." style="height: 31px;">
+                    <button style="background-color: #0ea5e9;" class="search-btn"><i
+                        class="ri-search-line"></i></button>
+                  </div>
+                </div>
+                <div class="contact-info">
+               <div class="phone">
+  <a href="tel:+919082471218">
+    <i class="ri-phone-line"></i> <%= addresss[0].phone_no %>
+  </a>
+</div>
+
+<div class="email">
+<% if (addresss && addresss.length > 0) { %>
+  <a href="mailto:<%= addresss[0].email %>">
+    <i class="ri-mail-line"></i> <%= addresss[0].email %>
+  </a>
+<% } %>
+
+</div>
+
+                </div>
+              </div>
+
+
+
+            </div>
+
+          </div>
+
+
+        </div>
+        <!-- end navbar -->
+
+
+      </div>
+    </div>
+
+    <!-- Bottom Header: Navigation -->
+    <div class="bottom-header">
+      <nav class="navigation" id="header-sticky" style="background-color: black;">
+        <div class="nav-content">
+          <ul class="nav-menu">
+           <li class="nav-item">
+              <a href="/" class="nav-link <%= currentRoute === '/' ? 'active' : '' %>">Home</a>
+            </li>
+            <li class="nav-item">
+              <a href="/about" class="nav-link <%= currentRoute === '/about' ? 'active' : '' %>">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a href="/whyfrp" class="nav-link <%= currentRoute === '/whyfrp' ? 'active' : '' %>">Why FRP</a>
+            </li>
+            <li class="nav-item">
+              <a href="/service" class="nav-link <%= currentRoute === '/service' ? 'active' : '' %>">Services</a>
+            </li>
+            <li class="nav-item">
+              <a href="/application" class="nav-link <%= currentRoute === '/application' ? 'active' : '' %>">Applications</a>
+            </li>
+            <li class="nav-item">
+              <a href="/sustainability" class="nav-link <%= currentRoute === '/sustainability' ? 'active' : '' %>">Sustainability</a>
+            </li>
+            <li class="nav-item">
+              <a href="/partner" class="nav-link <%= currentRoute === '/partner' ? 'active' : '' %>">Partner With Us</a>
+            </li>
+            <li class="nav-item">
+              <a href="/team" class="nav-link <%= currentRoute === '/team' ? 'active' : '' %>">Join Our Team</a>
+            </li>
+            <li class="nav-item">
+              <a href="/contact" class="nav-link <%= currentRoute === '/contact' ? 'active' : '' %>">Contact Us</a>
+            </li>
+
+
+          </ul>
+          <div class="nav-social-icons">
+       <a href="https://www.instagram.com" class="nav-social-link" aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com" class="nav-social-link" aria-label="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.linkedin.com/company/creo-composites" class="nav-social-link" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+
+        </div>
+
+      </nav>
+    </div>
+
+    <!-- Navigation -->

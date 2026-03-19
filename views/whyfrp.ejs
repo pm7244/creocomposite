@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html class="no-js" lang="zxx">
+
+<%- include('include/head') %>
+
+<style>
+  @media (min-width: 992px) {
+    .blog-desktop-padding {
+      padding-top: 35px;
+      /* Adjust as needed */
+    }
+  }
+
+
+  .rs-services-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: start;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  .rs-services-thumb img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  .rs-services-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .rs-services-title {
+    font-size: 18px;
+    margin: 12px 0 8px;
+  }
+
+  .rs-services-content p.descrip {
+    flex-grow: 1;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  .rs-services-btn-wrapper {
+    margin-top: 12px;
+  }
+
+  .rs-text-btn,
+  .rs-square-btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
+
+  .rs-text-btn {
+    color: #0077cc;
+  }
+
+  .rs-text-btn:hover {
+    text-decoration: underline;
+  }
+
+  .rs-square-btn {
+    background: #f1f1f1;
+    margin-left: 8px;
+  }
+
+  .rs-square-btn:hover {
+    background: #0077cc;
+    color: #fff;
+  }
+
+
+  .swiper-wrapper {
+    display: flex;
+  }
+
+  /* .swiper-slide {
+      display: flex;
+      height: auto;
+    } */
+  .rs-services-item {
+    height: 100%;
+  }
+
+
+
+
+  .verticals-grid {
+    display: stretch;
+    /* grid-template-columns: 2fr 8fr 2fr; */
+    padding: 10px 20px;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .left-verticals,
+  .right-verticals {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .vertical-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .vertical-item img {
+    width: 100px;
+  }
+
+  .vertical-label {
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .brand-left .vertical-label {
+    order: 2;
+    margin-left: 10px;
+  }
+
+  .brand-left img {
+    order: 1;
+  }
+
+  .brand-right img {
+    order: 1;
+  }
+
+  .brand-right .vertical-label {
+    order: 2;
+    margin-left: 10px;
+  }
+
+  .center-placeholder {
+    height: -webkit-fill-available;
+    font-size: 20px;
+    font-weight: bold;
+    color: black;
+    background-size: cover;
+
+
+
+
+  }
+
+  .slider {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 300px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .slides {
+    position: relative;
+    height: 100%;
+  }
+
+  .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    object-fit: cover;
+    transition: opacity 0.5s ease-in-out;
+  }
+
+  .slide.active {
+    display: block;
+  }
+
+  .slider button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 4px;
+    z-index: 2;
+  }
+
+  .slider .prev {
+    left: 10px;
+  }
+
+  .slider .next {
+    right: 10px;
+  }
+
+  .verticals-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    /* 3-6-3 layout */
+
+    align-items: center;
+
+  }
+
+  .left-verticals,
+  .right-verticals {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .vertical-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+
+  }
+
+  .vertical-label {
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .vertical-item img {
+    /* margin-top: 7px; */
+    width: 80px;
+    height: auto;
+  }
+
+  /* Slider Styles */
+  .hero-swiper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .hero-swiper .swiper-slide {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100%;
+    min-height: 500px;
+  }
+
+  .rs-banner-bg-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    z-index: 1;
+  }
+
+  .rs-banner-item-wrapper {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+  }
+
+  .rs-banner-content {
+    position: relative;
+    z-index: 3;
+  }
+
+  .center-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.1);
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    color: white !important;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .swiper-button-next:after,
+  .swiper-button-prev:after {
+    font-size: 18px !important;
+    font-weight: bold;
+  }
+
+  .swiper-pagination-bullet {
+    background: white !important;
+    opacity: 0.5;
+  }
+
+  .swiper-pagination-bullet-active {
+    opacity: 1 !important;
+  }
+
+  .slider .prev {
+    left: 10px;
+  }
+
+  .slider .next {
+    right: 10px;
+  }
+
+  .search-container {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+  }
+
+  .search-box {
+    padding: 6px 10px;
+    width: 600px !important;
+  }
+
+  .search-btn {
+    padding: 6px 10px;
+    background-color: #007bff;
+    border: none;
+    color: white;
+    cursor: pointer;
+  }
+</style>
+
+
+
+<style>
+  .main-grid {
+    display: grid;
+    /* grid-template-columns: 2fr 10fr; */
+    align-items: center;
+    background: white;
+    border-color: black;
+
+  }
+
+  /* Left column (logo) */
+  .left-logo {
+    text-align: center;
+  }
+
+  .left-logo img {
+    max-width: 100px;
+    height: auto;
+  }
+
+  /* Right content */
+  .right-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-color: black;
+  }
+
+  /* Top bar */
+  .top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: black;
+    color: white;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .top-header .flag {
+    font-weight: bold;
+  }
+
+  .top-header .catalogue button {
+    background-color: #0ea5e9;
+    border: none;
+    padding: 6px 12px;
+    color: white;
+    border-radius: 4px;
+  }
+
+  /* Middle: Search + contact */
+  .middle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+  }
+
+  .search-container {
+    display: flex;
+  }
+
+  .search-container input {
+    padding: 5px;
+    border: 1px solid #ccc;
+  }
+
+  .search-container button {
+    padding: 5px 10px;
+    background-color: #0ea5e9;
+    color: white;
+    border: none;
+  }
+
+  .contact-info {
+    text-align: right;
+    font-size: 13px;
+    padding: 0 20px;
+  }
+
+  /* Bottom nav */
+  .bottom-header nav {
+    background: black;
+    /* padding: 8px; */
+    display: flex;
+    gap: 15px;
+    font-size: 14px;
+  }
+
+  .bottom-header nav a {
+    color: white;
+    text-decoration: none;
+  }
+</style>
+<style>
+  /* body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f9f9f9;
+    } */
+
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 900px;
+    /* Ensures proper layout */
+  }
+
+  th,
+  td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  th {
+    background-color: #222;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+
+  tr:hover {
+    background-color: #e9f4ff;
+  }
+
+  td {
+    vertical-align: top;
+  }
+
+  @media (max-width: 768px) {
+
+    th,
+    td {
+      padding: 8px;
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    table {
+      font-size: 12px;
+    }
+  }
+</style>
+</head>
+
+<body class="rs-smoother-yes rtl">
+
+ <%- include('include/header') %>
+
+
+    <!-- Body main wrapper start -->
+    <main>
+
+      <!-- breadcrumb area start -->
+      <section class="rs-breadcrumb-area rs-breadcrumb-one p-relative">
+        <div class="rs-breadcrumb-bg" 
+             style=" background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat;"
+        data-background="/api/transform/<%= JSON.parse(webfrp.cover_img)[0] %>"></div>
+
+        <div class="container">
+          <div class="row">
+            <div class="col-xxl-6 col-xl-8 col-lg-8">
+              <div class="rs-breadcrumb-content-wrapper">
+                <div class="rs-breadcrumb-title-wrapper">
+                  <h1 class="rs-breadcrumb-title"><%= webfrp.breadcrumb %></h1>
+                </div>
+                <div class="rs-breadcrumb-menu">
+                  <nav>
+                    <ul>
+                      <li><span><a href="/">Home</a></span></li>
+                      <li><span><%= webfrp.breadcrumb %></span></li>
+                      <!-- <li><span>Features</span></li> -->
+                    </ul>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- breadcrumb area end -->
+
+
+      <!-- feature style 02 -->
+      <section class="rs-elements-feature-area section-space-bottom rs-feature-six" style=" margin: 40px;">
+        <div class="container">
+          <div class="row  g-5 justify-content-center section-title-space align-items-center">
+            <div class="col-xxl-8 col-xl-9 col-lg-9">
+              <div class="rs-section-title-wrapper text-center">
+                <!-- <span class="rs-section-subtitle has-theme-orange">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="11" height="15" viewBox="0 0 11 15" fill="none">
+                    <path d="M3.14286 10L0 15L8.78104e-07 0L3.14286 5V10Z" fill="#EA5501"></path>
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M6.28571 10L3.14286 15L3.14286 10L4.71428 7.5L3.14286 5L3.14286 0L6.28571 5L6.28571 10ZM6.28571 10L7.85714 7.5L6.28571 5V0L11 7.5L6.28571 15V10Z"
+                      fill="#EA5501"></path>
+                  </svg>
+                  Features
+                </span> -->
+                <h2 class="rs-section-title rs-split-text-enable split-in-fade" style="color: black;"><%= webfrp.frp_title %></h2>
+                <p><%= webfrp.frp_des %></p>
+              </div>
+            </div>
+          </div>
+          <div class="row g-5" style="align-items: stretch;">
+            
+            
+<% if (whyfrp && whyfrp.length > 0) { %>
+  <% whyfrp.forEach(item => { %>
+    <div class="col-xl-4 col-lg-4 col-md-6">
+      <div class="rs-feature-item wow fadeInUp" data-wow-delay=".3s" data-wow-duration="1s">
+        <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+        <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+          <img src="/api/transform/<%= JSON.parse(item.icon)[0] %>" alt="">
+        </div>
+        <h5 class="rs-feature-title"><%= item.title %></h5>
+        <div class="rs-feature-text" style="text-align: justify;">
+          <p><%= item.des %></p>
+        </div>
+      </div>
+    </div>
+  <% }); %>
+<% } %>
+
+
+
+
+
+
+
+
+
+            <!-- <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="rs-feature-item wow fadeInUp" data-wow-delay=".5s" data-wow-duration="1s">
+                <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+                <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+                  <img src="/images/icon/Anti.png" alt="" srcset="">
+                </div>
+                <h5 class="rs-feature-title">
+                  Anti-Slip</h5>
+                <div class="rs-feature-text">
+                  <p>Our FRP products feature a high-friction surface that significantly reduces the risk of slips and
+                    falls, even in wet or oily environments. Designed for industrial, marine, and public access areas,
+                    the anti-slip texture ensures reliable footing for enhanced safety. Its wear-resistant properties
+                    maintain performance over time, providing a long-lasting safety solution with minimal maintenance
+                    needs.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="rs-feature-item wow fadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+                <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+                  <img src="/images/icon/Light.png" alt="">
+                </div>
+                <h5 class="rs-feature-title">Light Weight
+
+                </h5>
+                <div class="rs-feature-text">
+                  <p> FRP components deliver exceptional strength while being significantly lighter than metal
+                    alternatives. This weight advantage allows for easier handling, faster installation, and reduced
+                    structural load without compromising durability or performance. Lightweight design lowers transport
+                    costs, minimizes lifting equipment requirements, and offers improved versatility in applications
+                    ranging from construction to marine and electrical installations.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="rs-feature-item wow fadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+                <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+                  <img src="/images/icon/Rust.png" alt="">
+                </div>
+                <h5 class="rs-feature-title">
+Rust Proof
+
+                </h5>
+                <div class="rs-feature-text">
+                  <p>Engineered with corrosion-resistant properties, FRP materials remain unaffected by moisture, chemicals, and saltwater exposure. Unlike steel, they will not rust, pit, or degrade in harsh environments, making them ideal for coastal, chemical processing, and industrial applications. This ensures long service life, reduced maintenance costs, and consistent performance in even the most aggressive conditions.</p>
+                </div>
+              </div>
+            </div>
+              <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="rs-feature-item wow fadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+                <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+                  <img src="/images/icon/Strong.png" alt="">
+                </div>
+                <h5 class="rs-feature-title">
+Extraordinarily Strong
+
+                </h5>
+                <div class="rs-feature-text">
+                  <p>FRP offers exceptional tensile and compressive strength, enabling it to withstand heavy loads and extreme stresses. Advanced reinforcement technology ensures structural integrity across demanding applications such as bridges, platforms, and load-bearing components. Its unique strength-to-weight ratio allows for robust construction while minimizing overall mass, making it a preferred choice for high-performance engineering projects.</p>
+                </div>
+              </div>
+            </div>
+             <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="rs-feature-item wow fadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+                <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+                  <img src="/images/icon/Flame.png" alt="">
+                </div>
+                <h5 class="rs-feature-title">
+Flame Resistant
+
+                </h5>
+                <div class="rs-feature-text">
+                  <p>Our FRP solutions meet stringent fire safety standards, offering high flame-retardant performance without emitting toxic smoke. Designed for critical infrastructure, transportation, and public spaces, these materials resist ignition, self-extinguish quickly, and maintain structural integrity under high temperatures. This makes them an ideal choice where safety and compliance are top priorities.</p>
+                </div>
+              </div>
+            </div>
+             <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="rs-feature-item wow fadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+                <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+                  <img src="/images/icon/Modular.png" alt="">
+                </div>
+                <h5 class="rs-feature-title">
+Modular
+
+                </h5>
+                <div class="rs-feature-text">
+                  <p>FRP systems are designed with modularity in mind, enabling flexible configuration and quick on-site assembly. Components can be easily adjusted, expanded, or replaced, reducing downtime and installation costs. This adaptability makes FRP an excellent choice for industries that require scalable, customizable solutions, such as platforms, walkways, cable management systems, and protective barriers.</p>
+                </div>
+              </div>
+            </div>
+             <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="rs-feature-item wow fadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+                <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+                  <img src="/images/icon/Easy.png" alt="">
+                </div>
+                <h5 class="rs-feature-title">
+Easy Installation
+
+                </h5>
+                <div class="rs-feature-text">
+                  <p>FRP products are engineered for quick, straightforward installation without specialized tools or heavy equipment. Their lightweight yet strong structure allows for manual handling, reducing labor time and costs. Pre-fabricated designs, precise fittings, and modular components ensure seamless assembly, making them ideal for projects where speed and efficiency are crucial.</p>
+                </div>
+              </div>
+            </div>
+               <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="rs-feature-item wow fadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+                <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+                  <img src="/images/icon/Free.png" alt="">
+                </div>
+                <h5 class="rs-feature-title">
+Free Flow Design
+
+                </h5>
+                <div class="rs-feature-text">
+                  <p>FRP offers unmatched design flexibility, allowing it to be fabricated in virtually any shape, size, length, or color. This adaptability enables customized solutions that meet exact project requirements without compromising strength or durability. Whether for structural components, decorative elements, or specialized applications, FRP’s versatile manufacturing process ensures precision engineering, seamless integration, and aesthetically pleasing results across industries.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="rs-feature-item wow fadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+                <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+                  <img src="/images/icon/Low.png" alt="">
+                </div>
+                <h5 class="rs-feature-title">
+Low Maintenance
+
+                </h5>
+                <div class="rs-feature-text">
+                  <p>FRP products require minimal upkeep thanks to their resistance to corrosion, weathering, and chemical damage. Their durable surfaces eliminate the need for painting, galvanizing, or rust-proofing, significantly reducing lifetime costs. This makes them an ideal choice for remote or hard-to-reach installations where maintenance is difficult or costly.</p>
+                </div>
+              </div>
+            </div>
+             <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="rs-feature-item wow fadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+                <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+                  <img src="/images/icon/Conductive.png" alt="">
+                </div>
+                <h5 class="rs-feature-title">
+Non-Conductive
+
+                </h5>
+                <div class="rs-feature-text">
+                  <p>FRP materials are inherently non-conductive, making them safe for use around electrical installations and high-voltage environments. This property eliminates the risk of electric shock, making FRP an excellent alternative to metal for cable trays, ladders, platforms, and safety railings in power plants, substations, and telecom facilities.</p>
+                </div>
+              </div>
+            </div>
+             <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="rs-feature-item wow fadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+                <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+                  <img src="/images/icon/uv.png" alt="">
+                </div>
+                <h5 class="rs-feature-title">
+UV Resistant
+
+                </h5>
+                <div class="rs-feature-text">
+                  <p>Formulated with UV-stabilized resins, our FRP products maintain color, strength, and integrity even after prolonged sun exposure. Ideal for outdoor applications, they resist degradation, chalking, and brittleness caused by UV radiation. This ensures a long-lasting, maintenance-free solution for infrastructure, marine, and architectural projects in high-sunlight regions.</p>
+                </div>
+              </div>
+            </div>
+             <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="rs-feature-item wow fadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+                <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+                  <img src="/images/icon/Weather.png" alt="">
+                </div>
+                <h5 class="rs-feature-title">
+Weather Resistant
+
+                </h5>
+                <div class="rs-feature-text">
+                  <p>Designed to withstand extreme temperatures, moisture, and wind, FRP retains its performance and appearance under all weather conditions. Unlike metals and wood, it does not warp, corrode, or degrade when exposed to rain, snow, UV rays, or saltwater, ensuring long-term durability in outdoor environments.</p>
+                </div>
+              </div>
+            </div>
+             <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="rs-feature-item wow fadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+                <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+                  <img src="/images/icon/Long.png" alt="">
+                </div>
+                <h5 class="rs-feature-title">
+Long Service Life
+
+                </h5>
+                <div class="rs-feature-text">
+                  <p>FRP’s unique combination of corrosion resistance, strength, and durability translates into an exceptionally long operational lifespan. Even in aggressive environments, it maintains its structural and aesthetic integrity for decades, reducing replacement frequency and ensuring long-term value for infrastructure and industrial investments.</p>
+                </div>
+              </div>
+            </div>
+             <div class="col-xl-4 col-lg-4 col-md-6">
+              <div class="rs-feature-item wow fadeInUp" data-wow-delay=".7s" data-wow-duration="1s">
+                <div class="rs-feature-bg-thumb" data-background="/images/bg/services-bg-03.png"></div>
+                <div class="rs-feature-icon" style="background-color: var(--rs-theme-blue);">
+                  <img src="/images/icon/Sunstaiblity.png" alt="">
+                </div>
+                <h5 class="rs-feature-title">
+Sustainability
+
+                </h5>
+                <div class="rs-feature-text">
+                  <p>FRP products contribute to sustainable development by reducing the need for frequent replacement, lowering material waste, and minimizing maintenance-related environmental impacts. Many components can be manufactured with recycled content and are fully recyclable at end of life. Their long lifespan and low energy footprint support eco-friendly engineering.</p>
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </section>
+      <!-- feature style 02 -->
+
+
+      <!-- table area start -->
+      <section style="font-family: Arial, sans-serif;
+      margin: 80px;">
+      <h4 style="text-align: center; margin-bottom: 15px;">Why choose FRP? A quick comparison with Steel, Aluminum, Concrete, and Wood.</h4>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr  >
+                <th style="background-color: black;">Parameter</th>
+                <th style="background-color: black;">FRP</th>
+                <th style="background-color: black;">Steel</th>
+                <th style="background-color: black;">Aluminium</th>
+                <th style="background-color: black;">Concrete</th>
+                <th style="background-color: black;">Wood</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Strength-to-Weight</td>
+                <td>High (Stronger than steel per weight)</td>
+                <td>High</td>
+                <td>Moderate</td>
+                <td>Moderate</td>
+                <td>Low</td>
+              </tr>
+              <tr>
+                <td>Corrosion Resistance</td>
+                <td>Excellent (No rust, chemical resistant)</td>
+                <td>Poor (Rusts easily)</td>
+                <td>Moderate (Oxidation)</td>
+                <td>Moderate (Can crack)</td>
+                <td>Moderate (Can crack)</td>
+              </tr>
+              <tr>
+                <td>Durability</td>
+                <td>Very High (Long life, impact-resistant)</td>
+                <td>High</td>
+                <td>Moderate</td>
+                <td>High</td>
+                <td>Low (Termite risk)</td>
+              </tr>
+              <tr>
+                <td>Maintenance</td>
+                <td>Low (Minimal upkeep needed)</td>
+                <td>High (Painting, rust protection)</td>
+                <td>Moderate (Coating required)</td>
+                <td>High (Cracks, repairs)</td>
+                <td>High (Weathering, pests)</td>
+              </tr>
+              <tr>
+                <td>Weight</td>
+                <td>Lightweight (75% lighter than steel)</td>
+                <td>Heavy</td>
+                <td>Light</td>
+                <td>Very Heavy</td>
+                <td>Very Heavy</td>
+              </tr>
+              <tr>
+                <td>Electrical Insulation</td>
+                <td>Excellent (Non-conductive)</td>
+                <td>Poor (Conductive)</td>
+                <td>Poor (Conductive)</td>
+                <td>Moderate</td>
+                <td>Good</td>
+              </tr>
+              <tr>
+                <td>Thermal Conductivity</td>
+                <td>Low (Good insulator)</td>
+                <td>High (Conducts heat)</td>
+                <td>Moderate</td>
+                <td>Low</td>
+                <td>Low</td>
+              </tr>
+              <tr>
+                <td>Cost</td>
+                <td>Moderate (High initial, low lifecycle cost)</td>
+                <td>Low (High maintenance)</td>
+                <td>High (Expensive raw material)</td>
+                <td>Low</td>
+                <td>Low</td>
+              </tr>
+              <tr>
+                <td>Installation</td>
+                <td>Easy &amp; Quick (Prefabricated, no welding)</td>
+                <td>Difficult (Heavy, welding required)</td>
+                <td>Moderate (Requires fasteners)</td>
+                <td>Difficult (Heavy, labor-intensive)</td>
+                <td>Easy</td>
+              </tr>
+              <tr>
+                <td>Customization</td>
+                <td>High (Moldable into complex shapes)</td>
+                <td>Moderate</td>
+                <td>Moderate</td>
+                <td>Low</td>
+                <td>Moderate</td>
+              </tr>
+              <tr>
+                <td>Sustainability</td>
+                <td>High (Recyclable, energy-efficient)</td>
+                <td>Moderate</td>
+                <td>Moderate</td>
+                <td>Low</td>
+                <td>High</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+      <!-- table area end -->
+
+
+
+
+<style>
+  .table-container {
+    width: 100%;
+    overflow-x: auto; /* Enables horizontal scroll on mobile */
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* Keeps columns readable on scroll */
+  }
+
+  th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  th {
+    background: #f4f4f4;
+    font-weight: bold;
+  }
+
+  /* Mobile styles */
+  @media (max-width: 768px) {
+    th, td {
+      font-size: 12px;
+      padding: 8px;
+    }
+  }
+</style>
+
+
+
+
+
+    </main>
+    <!-- Body main wrapper end -->
+ <%- include('include/footer') %>
+
+    <!-- back to top -->
+    <!-- Backtotop start -->
+    <div class="backtotop-wrap cursor-pointer has-theme-blue">
+      <svg class="backtotop-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+      </svg>
+    </div>
+    <!-- Backtotop end -->
+
+
+
+
+<script>
+  function setEqualHeights() {
+    // Select all feature items
+    const items = document.querySelectorAll(".rs-feature-item");
+    
+    // Reset heights first (in case of resize)
+    items.forEach(item => item.style.height = "auto");
+    
+    // Find max height
+    let maxHeight = 0;
+    items.forEach(item => {
+      if (item.offsetHeight > maxHeight) {
+        maxHeight = item.offsetHeight;
+      }
+    });
+
+    // Apply equal height
+    items.forEach(item => {
+      item.style.height = maxHeight + "px";
+    });
+  }
+
+  // Run after page loads
+  window.addEventListener("load", setEqualHeights);
+
+  // Also re-run on window resize (optional)
+  window.addEventListener("resize", setEqualHeights);
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+      // Dropdown functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        // Mobile Menu Toggle
+        const hamburgerMenu = document.getElementById("hamburgerMenu");
+        const mobileMenuOverlay = document.getElementById("mobileMenuOverlay");
+        let isMobileMenuOpen = false;
+
+        if (hamburgerMenu && mobileMenuOverlay) {
+          hamburgerMenu.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            isMobileMenuOpen = !isMobileMenuOpen;
+
+            if (isMobileMenuOpen) {
+              hamburgerMenu.classList.add("active");
+              mobileMenuOverlay.classList.add("active");
+              document.body.style.overflow = "hidden";
+            } else {
+              hamburgerMenu.classList.remove("active");
+              mobileMenuOverlay.classList.remove("active");
+              document.body.style.overflow = "";
+            }
+          });
+
+          // Close mobile menu when clicking on overlay
+          mobileMenuOverlay.addEventListener("click", function (e) {
+            if (e.target === mobileMenuOverlay) {
+              hamburgerMenu.classList.remove("active");
+              mobileMenuOverlay.classList.remove("active");
+              document.body.style.overflow = "";
+              isMobileMenuOpen = false;
+            }
+          });
+
+          // Close mobile menu when clicking on menu links
+          const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+          mobileNavLinks.forEach((link) => {
+            link.addEventListener("click", function () {
+              hamburgerMenu.classList.remove("active"); rs - header - inner
+              mobileMenuOverlay.classList.remove("active");
+              document.body.style.overflow = "";
+              isMobileMenuOpen = false;
+
+              // Remove active class from all links
+              mobileNavLinks.forEach((l) => l.classList.remove("active"));
+              // Add active class to clicked link
+              this.classList.add("active");
+            });
+          });
+
+          // Close mobile menu on window resize
+          window.addEventListener("resize", function () {
+            if (window.innerWidth > 768 && isMobileMenuOpen) {
+              hamburgerMenu.classList.remove("active");
+              mobileMenuOverlay.classList.remove("active");
+              document.body.style.overflow = "";
+              isMobileMenuOpen = false;
+            }
+          });
+        }
+        const brandItems = document.querySelectorAll(".brand-item");
+        let activeDropdown = null;
+
+        brandItems.forEach((item) => {
+          const dropdownId = item.getAttribute("data-dropdown");
+          const dropdown = document.getElementById(dropdownId);
+
+          item.addEventListener("click", function (e) {
+            e.stopPropagation();
+
+            // Close any active dropdown
+            if (activeDropdown && activeDropdown !== dropdown) {
+              activeDropdown.classList.remove("active");
+            }
+
+            // Toggle current dropdown
+            dropdown.classList.toggle("active");
+            activeDropdown = dropdown.classList.contains("active")
+              ? dropdown
+              : null;
+          });
+
+          // Prevent dropdown from closing when clicking inside it
+          dropdown.addEventListener("click", function (e) {
+            e.stopPropagation();
+          });
+        });
+
+        // Language selector functionality
+        const languageBtn = document.getElementById("languageBtn");
+        const languageDropdown = document.getElementById("languageDropdown");
+        const selectedLang = document.getElementById("selectedLang");
+        let activeLanguageDropdown = false;
+
+        languageBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          languageDropdown.classList.toggle("active");
+          activeLanguageDropdown =
+            languageDropdown.classList.contains("active");
+        });
+
+        // Language option selection
+        const languageOptions = document.querySelectorAll(".language-option");
+        languageOptions.forEach((option) => {
+          option.addEventListener("click", function (e) {
+            e.stopPropagation();
+            const langCode = this.getAttribute("data-lang");
+            const langText = this.querySelector("span").textContent;
+            const flagClass = this.querySelector(".language-flag").className;
+
+            // Update selected language
+            selectedLang.textContent = langText;
+            languageBtn.querySelector(".language-flag").className = flagClass;
+
+            // Close dropdown
+            languageDropdown.classList.remove("active");
+            activeLanguageDropdown = false;
+
+            // Store selected language
+            localStorage.setItem("selectedLanguage", langCode);
+
+            // Show confirmation
+            showLanguageConfirmation(langText);
+          });
+        });
+
+        // Load saved language preference
+        const savedLang = localStorage.getItem("selectedLanguage");
+        if (savedLang) {
+          const savedOption = document.querySelector(
+            `[data-lang="${savedLang}"]`
+          );
+          if (savedOption) {
+            savedOption.click();
+          }
+        }
+
+        // Function to show language change confirmation
+        function showLanguageConfirmation(language) {
+          // Create a temporary notification
+          const notification = document.createElement("div");
+          notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: #22c55e;
+                    color: white;
+                    padding: 12px 20px;
+                    border-radius: 6px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    z-index: 10000;
+                    font-size: 14px;
+                    font-weight: 500;
+                    transition: all 0.3s ease;
+                `;
+          notification.textContent = `Language changed to ${language}`;
+          document.body.appendChild(notification);
+
+          // Remove notification after 3 seconds
+          setTimeout(() => {
+            notification.style.opacity = "0";
+            notification.style.transform = "translateX(100%)";
+            setTimeout(() => {
+              if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+              }
+            }, 300);
+          }, 3000);
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener("click", function () {
+          if (activeDropdown) {
+            activeDropdown.classList.remove("active");
+            activeDropdown = null;
+          }
+          if (activeLanguageDropdown) {
+            languageDropdown.classList.remove("active");
+            activeLanguageDropdown = false;
+          }
+        });
+
+        // Search functionality
+
+        // Mobile menu toggle (if needed)
+        const navLinks = document.querySelectorAll(".nav-link");
+        navLinks.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+            navLinks.forEach((l) => l.classList.remove("active"));
+            this.classList.add("active");
+          });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute("href"));
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+              });
+            }
+          });
+        });
+      });
+    </script>
+    <!-- <script>
+    const slides = document.querySelectorAll('.slide');
+    const nextBtn = document.querySelector('.next');
+    const prevBtn = document.querySelector('.prev');
+    let index = 0;
+    let interval;
+
+    function showSlide(i) {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === i);
+      });
+    }
+
+    function nextSlide() {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }
+
+    function prevSlide() {
+      index = (index - 1 + slides.length) % slides.length;
+      showSlide(index);
+    }
+
+    function startSlider() {
+      interval = setInterval(nextSlide, 3000); // auto every 3 seconds
+    }
+
+    function stopSlider() {
+      clearInterval(interval);
+    }
+
+    nextBtn.addEventListener('click', () => {
+      stopSlider();
+      nextSlide();
+      startSlider();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      stopSlider();
+      prevSlide();
+      startSlider();
+    });
+
+    // Start autoplay
+    startSlider();
+  </script> -->
+
+
+    <script>
+      // Initialize hero swiper
+      document.addEventListener('DOMContentLoaded', function () {
+        const heroSwiper = new Swiper('.hero-swiper', {
+          loop: true,
+          autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+          },
+          effect: 'fade',
+          fadeEffect: {
+            crossFade: true
+          },
+          speed: 2000,
+          navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+          },
+          pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+          },
+        });
+      });
+    </script>
+
+    <!-- JS here -->
+    <script src="/js/vendor/jquery-3.7.1.min.js"></script>
+    <script src="/js/plugins/waypoints.min.js"></script>
+    <script src="/js/vendor/bootstrap.bundle.min.js"></script>
+    <script src="/js/plugins/meanmenu.min.js"></script>
+    <script src="/js/plugins/swiper.min.js"></script>
+    <script src="/js/plugins/wow.min.js"></script>
+    <script src="/js/vendor/magnific-popup.min.js"></script>
+    <script src="/js/vendor/isotope.pkgd.min.js"></script>
+    <script src="/js/vendor/imagesloaded.pkgd.min.js"></script>
+    <script src="/js/plugins/nice-select.min.js"></script>
+    <script src="/js/plugins/jarallax.min.js"></script>
+    <script src="/js/vendor/ajax-form.js"></script>
+    <script src="/js/plugins/easypie.js"></script>
+    <script src="/js/plugins/headding-title.js"></script>
+    <script src="/js/plugins/lenis.min.js"></script>
+    <script src="/js/plugins/gsap.min.js"></script>
+    <script src="/js/plugins/rs-anim-int.js"></script>
+    <script src="/js/plugins/rs-scroll-trigger.min.js"></script>
+    <script src="/js/plugins/rs-splitText.min.js"></script>
+    <script src="/js/plugins/jquery.lettering.js"></script>
+    <script src="/js/plugins/parallax-effect.min.js"></script>
+    <script src="/js/plugins/jquery.appear.min.js"></script>
+    <script src="/js/plugins/marquee.min.js"></script>
+    <script src="/js/plugins/chart.umd.min.js"></script>
+    <script src="/js/plugins/nouislider.min.js"></script>
+    <script src="/js/vendor/purecounter.js"></script>
+    <script src="/js/vendor/odometer.min.js"></script>
+    <script src="/js/mobile-menu.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>
