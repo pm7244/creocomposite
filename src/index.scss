@@ -1,0 +1,34 @@
+@import "../src/assets/iconfonts/RemixIcons/fonts/remixicon.css";
+@import "../src/assets/iconfonts/tabler-icons/webfont/tabler-icons.css";
+
+
+// @import "swiper/css/effect-flip";  
+// @import "swiper/css/free-mode"; 
+@import "react-datepicker/dist/react-datepicker.css"; //react-datepicker
+@import "react-calendar/dist/Calendar.css"; //  react Calendar
+@import "react-dropzone-uploader/dist/styles.css"; //react dropzone uploader
+@import "filepond/dist/filepond.min.css"; //file pond css
+@import "filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css"; //dependencies plugin css for react file pond package
+@import "react-quill/dist/quill.snow.css";
+@import "suneditor/dist/css/suneditor.min.css";
+@import "rc-slider/assets/index.css";
+@import 'react-tabulator/lib/styles.css';
+@import 'react-checkbox-tree/lib/react-checkbox-tree.css';
+@import 'react-tabulator/lib/styles.css'; // required styles
+@import 'react-tabulator/lib/css/tabulator.min.css'; // theme
+@import "react-range-slider-input/dist/style.css"; //rangeSliderinput
+
+@import "react-tabulator/lib/styles.css"; // default theme
+@import "react-tabulator/css/bootstrap/tabulator_bootstrap.min.css"; // use Theme(s)
+@import "react-tabulator/lib/css/bootstrap/tabulator_bootstrap.min.css";
+
+@import "@simonwep/pickr/dist/themes/classic.min.css"; // 'classic' theme
+@import "@simonwep/pickr/dist/themes/monolith.min.css"; // 'monolith' theme
+@import "@simonwep/pickr/dist/themes/nano.min.css"; // 'nano' theme
+
+//leaflet
+@import 'leaflet/dist/leaflet.css';
+@import '../src/assets/css/style.css';
+
+
+@import '../node_modules/react-dropzone-uploader/dist/styles.css'
